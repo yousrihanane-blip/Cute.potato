@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+            color: #ff1493;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Floating hearts animation */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #ff69b4;
+            animation: float 6s infinite linear;
+        }
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 6s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 7s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 8s; }
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+            color: #ff1493;
+        }
+        img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 5px solid #ff69b4;
+        }
+        .options {
+            margin-bottom: 20px;
+        }
+        .options label {
+            font-size: 1.2em;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+        button {
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #dc143c;
+        }
+        #response {
+            margin-top: 20px;
+            font-size: 1.2em;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts">
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">❤️</div>
+        <div class="heart">💖</div>
+        <div class="heart">❤️</div>
+    </div>
+    <h1>Hey Gigi, Will You Be My Valentine?</h1>
+    <img src="https://example.com/your-photo.jpg" alt="Us together"> <!-- Replace with your image URL -->
+    <p>Will you be my valentine?</p>
+    <div class="options">
+        <input type="radio" id="yes" name="valentine" value="yes">
+        <label for="yes">Yes ❤️</label>
+        <input type="radio" id="no" name="valentine" value="no">
+        <label for="no">No 💔</label>
+    </div>
+    <button onclick="showResponse()">Submit</button>
+    <div id="response"></div>
+    
+    <script>
+        function showResponse() {
+            const yes = document.getElementById('yes').checked;
+            const no = document.getElementById('no').checked;
+            const responseDiv = document.getElementById('response');
+            if (yes) {
+                responseDiv.innerHTML = '<p>❤️ Yay! I knew you\'d say yes! Happy Valentine\'s Day! ❤️</p>';
+                responseDiv.style.display = 'block';
+            } else if (no) {
+                responseDiv.innerHTML = '<p>💔 Oh no... but I\'ll keep trying! 😊</p>';
+                responseDiv.style.display = 'block';
+            } else {
+                responseDiv.innerHTML = '<p>Please select yes or no!</p>';
+                responseDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
